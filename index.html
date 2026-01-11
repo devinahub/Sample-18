@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please Say Yes! 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fce4ec; /* Soft Pink */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 350px;
+            transition: all 0.3s ease;
+        }
+
+        h1 { color: #d81b60; font-size: 1.5rem; min-height: 80px; }
+
+        .gif-container { width: 150px; margin: 0 auto 20px; }
+        .gif-container img { width: 100%; border-radius: 10px; }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+
+        /* Shake animation for the card */
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            50% { transform: translate(-1px, 2px) rotate(1deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div class="gif-container">
+            <img id="mood-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3eXp4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c76IJLufpN61i/giphy.gif" alt="Sad">
+        </div>
+        
+        <h1 id="question">Will you be my Valentine? 🥺</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES</button>
+            <button id="noBtn" onclick="guiltTrip()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const phrases = [
+            "No",
+            "Are you sure? ☹️",
+            "Really sure?? 💔",
+            "Don't do that please boo... 🥺",
+            "You're breaking my heart! 😭",
+            "I'm gonna cry... 💦",
+            "Think about it again! 🙇‍♂️",
+            "Last chance! ⚠️",
+            "Fine, I'll ask again... 🙄",
+            "PLEASEEEEEEE! 🙏"
+        ];
+
+        function guiltTrip() {
+            noCount++;
+            
+            // 1. Change the text
+            const questionText = document.getElementById('question');
+            if (noCount < phrases.length) {
+                questionText.innerText = phrases[noCount];
+            } else {
+                questionText.innerText = "Okay, the 'No' button is broken now. Click Yes! 😂";
+                document.getElementById('noBtn').style.display = 'none';
+            }
+
+            // 2. Make YES button bigger
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 10) + 'px';
+            yesBtn.style.padding = (currentSize + 5) + 'px ' + (currentSize * 2) + 'px';
+
+            // 3. Shake the card
+            const card = document.getElementById('card');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="text-align:center;">
+                    <h1 style="font-size:3rem;">YAYYYYY! 🎉❤️</h1>
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3eXp4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/l41lTfuxV5F6K7z8Y/giphy.gif">
+                    <p style="font-size:1.5rem; color:#d81b60;">I knew you'd say yes! See you soon!</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
